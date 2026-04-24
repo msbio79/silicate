@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>규산염 사면체 시뮬레이션</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Three.js and OrbitControls -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/TrackballControls.js"></script>
+    <!-- GSAP for smooth animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+    <div id="app">
+        <aside id="sidebar">
+            <header>
+                <h1>규산염 사면체 결합</h1>
+                <p>Silicate Structures Simulation</p>
+            </header>
+
+            <nav id="menu">
+                <button class="menu-btn active" data-type="basic">기본 구조</button>
+                <button class="menu-btn" data-type="isolated">독립형 구조</button>
+                <button class="menu-btn" data-type="singleChain">단사슬 구조</button>
+                <button class="menu-btn" data-type="doubleChain">복사슬 구조</button>
+                <button class="menu-btn" data-type="sheet">판상 구조</button>
+                <button class="menu-btn" data-type="framework">망상 구조</button>
+            </nav>
+
+            <div id="info-panel">
+                <h2 id="info-title">기본 구조</h2>
+                <div class="info-item">
+                    <span class="label">공유 산소 수:</span>
+                    <span id="info-shared" class="value">0개</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Si : O 비율:</span>
+                    <span id="info-ratio" class="value">1 : 4</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">대표 광물:</span>
+                    <span id="info-mineral" class="value">-</span>
+                </div>
+                <div class="info-desc" id="info-desc">
+                    규소(Si) 1개를 중심으로 4개의 산소(O)가 사면체의 꼭짓점에 위치하는 구조입니다.
+                </div>
+            </div>
+
+        </aside>
+
+        <main id="canvas-container">
+            <div id="stats-overlay" style="display: none;">
+                <div class="stats-title">자유 결합 모드</div>
+                <div class="stats-row">규소(Si) : <span id="stat-si" class="stat-si-val">1</span> 개</div>
+                <div class="stats-row">산소(O) : <span id="stat-o" class="stat-o-val">4</span> 개</div>
+                <div class="stats-ratio">비율 (Si:O) = <span id="stat-ratio" class="stat-ratio-val">1 : 4.0</span></div>
+                <div class="stats-hint">
+                    • 산소 <span class="dot-o">●</span> 터치/클릭 : 사면체 추가<br>
+                    • 규소 <span class="dot-si">●</span> 터치/클릭 : 사면체 삭제
+                </div>
+                <button id="btn-reset-builder">초기화 (Reset)</button>
+            </div>
+            <div id="legend">
+                <div class="legend-item"><span class="color-dot si"></span> 규소(Si)</div>
+                <div class="legend-item"><span class="color-dot o"></span> 산소(O)</div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
